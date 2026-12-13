@@ -17,5 +17,10 @@
         <key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER).web</string>
         <key>CFBundleTypeRole</key><string>Viewer</string>
         <key>CFBundleURLSchemes</key><array><string>http</string><string>https</string></array>
+    </dict><dict>
+        <!-- Fork-only: duofork://open?url=<page> for Home Screen shortcuts. -->
+        <key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER).fork</string>
+        <key>CFBundleTypeRole</key><string>Viewer</string>
+        <key>CFBundleURLSchemes</key><array><string>duofork</string></array>
     </dict></array>
 </dict></plist>

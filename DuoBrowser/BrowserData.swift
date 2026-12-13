@@ -10,6 +10,20 @@ enum WebAddress {
         return url
     }
 
+    /// Fork-only: `duofork://open?url=<page>` (from a Home Screen shortcut) opens <page>.
+    /// The page may be raw or percent-encoded; everything after `url=` is the page,
+    /// so its own `?` and `&` survive. Only http(s) pages pass.
+    static func forkTarget(_ url: URL) -> URL? {
+        guard url.scheme?.lowercased() == "duofork",
+              let range = url.absoluteString.range(of: "url=") else { return nil }
+        var target = String(url.absoluteString[range.upperBound...])
+        if !target.lowercased().hasPrefix("http") || target.lowercased().hasPrefix("http%3a") || target.lowercased().hasPrefix("https%3a") {
+            target = target.removingPercentEncoding ?? target
+        }
+        if !target.contains("://") { target = "https://" + target }
+        return valid(URL(string: target))
+    }
+
     static func resolve(_ input: String, engine: BrowserSearchEngine = .google) -> URL? {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, text.count <= 8192 else { return nil }

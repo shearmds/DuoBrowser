@@ -267,7 +267,7 @@ final class BrowserSession: ObservableObject {
     /// External links open separately so existing forms/navigation and private mode are preserved.
     @discardableResult
     func openExternalURL(_ url: URL) -> Bool {
-        guard let valid = WebAddress.valid(url) else { return false }
+        guard let valid = WebAddress.valid(WebAddress.forkTarget(url) ?? url) else { return false }
         showingLibrary = false
         showingWorkspaces = false
         guard tabs.count < 200 else {

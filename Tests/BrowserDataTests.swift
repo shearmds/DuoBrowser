@@ -16,6 +16,14 @@ import Foundation
         check(WebAddress.resolve("why a&b?")?.query?.contains("q=") == true, "search encoding")
         check(WebAddress.resolve("https://") == nil, "missing host")
         check(WebAddress.resolve("https://exa mple.com") == nil, "bad host")
+        func fork(_ s: String) -> String? { WebAddress.forkTarget(URL(string: s)!)?.absoluteString }
+        check(fork("duofork://open?url=https://example.com/a?b=1&c=2") == "https://example.com/a?b=1&c=2", "fork raw page keeps its query")
+        check(fork("duofork://open?url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D2") == "https://example.com/a?b=1&c=2", "fork encoded page")
+        check(fork("duofork://open?url=example.com/news") == "https://example.com/news", "fork bare host gets https")
+        check(fork("duofork://open?url=javascript:alert(1)") == nil, "fork rejects script")
+        check(fork("duofork://open?url=file:///etc/hosts") == nil, "fork rejects file")
+        check(fork("duofork://open") == nil, "fork without page")
+        check(fork("https://example.com/?url=https://other.com") == nil, "only the duofork scheme unwraps")
         for engine in BrowserSearchEngine.allCases {
             let phrase = "coffee + tea & 日本語?"
             let url = WebAddress.resolve(phrase, engine: engine)!
